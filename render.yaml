@@ -1,0 +1,27 @@
+# render.yaml — Konfigurasi deploy ke Render.com
+
+services:
+  - type: web
+    name: whatsapp-ai-bot
+    env: node
+    region: singapore   # pilih region terdekat
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /ping
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false       # isi manual di Render dashboard
+      - key: TELEGRAM_ADMIN_ID
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: deepseek/deepseek-chat
